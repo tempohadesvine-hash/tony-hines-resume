@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+  command = "mkdir -p public/downloads && cp index.html public/ && base64 -d resume.pdf.b64 > public/Tony-Hines-Resume.pdf && cp public/Tony-Hines-Resume.pdf public/downloads/"
+
+[[headers]]
+  for = "/downloads/Tony-Hines-Resume.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Content-Disposition = 'attachment; filename="Tony-Hines-Resume.pdf"'
+    Cache-Control = "no-cache"
