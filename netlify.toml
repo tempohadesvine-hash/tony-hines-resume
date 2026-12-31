@@ -1,10 +1,18 @@
 [build]
   publish = "public"
-  command = "mkdir -p public/downloads && cp index.html public/ && base64 -d resume.pdf.b64 > public/Tony-Hines-Resume.pdf && cp public/Tony-Hines-Resume.pdf public/downloads/"
+  command = "mkdir -p public/downloads && cp index.html public/ && base64 -d resume.pdf.b64 > public/David-Hines-Resume.pdf && cp public/David-Hines-Resume.pdf public/downloads/"
 
 [[headers]]
-  for = "/downloads/Tony-Hines-Resume.pdf"
+  for = "/downloads/David-Hines-Resume.pdf"
   [headers.values]
     Content-Type = "application/pdf"
-    Content-Disposition = 'attachment; filename="Tony-Hines-Resume.pdf"'
+    Content-Disposition = 'attachment; filename="David-Hines-Resume.pdf"'
     Cache-Control = "no-cache"
+[[redirects]]
+  from = "/downloads/Tony-Hines-Resume.pdf"
+  to = "/downloads/David-Hines-Resume.pdf"
+  status = 301
+[[redirects]]
+  from = "/Tony-Hines-Resume.pdf"
+  to = "/David-Hines-Resume.pdf"
+  status = 301
